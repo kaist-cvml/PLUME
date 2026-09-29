@@ -10,12 +10,12 @@
 
 [Inha Kang](mailto:rkswlsj13@kaist.ac.kr)<sup>1,†</sup> &nbsp;·&nbsp;
 [Wonjeong Ryu](mailto:petac@kaist.ac.kr)<sup>1,†</sup> &nbsp;·&nbsp;
-Sung-Chul Hong<sup>2</sup> &nbsp;·&nbsp;
-Jae-Bum Lee<sup>2</sup> &nbsp;·&nbsp;
-SooJin Ban<sup>2</sup> &nbsp;·&nbsp;
-Seongeun Jeong<sup>3</sup> &nbsp;·&nbsp;
-Yoon-Hee Kang<sup>4</sup> &nbsp;·&nbsp;
-Soontae Kim<sup>3</sup> &nbsp;·&nbsp;
+[Sung-Chul Hong](mailto:schong@korea.kr)<sup>2</sup> &nbsp;·&nbsp;
+[Jae-Bum Lee](mailto:gercljb@korea.kr)<sup>2</sup> &nbsp;·&nbsp;
+[SooJin Ban](mailto:halfjjang@korea.kr)<sup>2</sup><br>
+[Seongeun Jeong](mailto:atmos1214@ajou.ac.kr)<sup>3</sup> &nbsp;·&nbsp;
+[Yoon-Hee Kang](mailto:ykang@ajou.ac.kr)<sup>4</sup> &nbsp;·&nbsp;
+[Soontae Kim](mailto:soontaekim@ajou.ac.kr)<sup>3</sup> &nbsp;·&nbsp;
 [Hyunjung Shim](mailto:kateshim@kaist.ac.kr)<sup>1,\*</sup>
 
 <sub>
