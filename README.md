@@ -376,19 +376,23 @@ snapshot_download(
 ```
 data/
 ├── cmaq_asia_1h_0p25/YYYY/MM/DD/NIER_27_01/
-│   ├── YYYYMMDD_x_aurora_surf.npy     # [25, 13, 117, 222] surface stack (memory-mapped)
-│   ├── YYYYMMDD_x_cmaq_cams_sp12.npy  # [25, 12, 117, 222] speciated aerosol + gas
-│   ├── YYYYMMDD_x_cmaq_cams.npz       # full [25, 24, 1, 117, 222] concentration stack
+│   ├── YYYYMMDD_x_aurora_surf.npy      float32 [25, 13, 117, 222]  surface stack (memory-mapped)
+│   ├── YYYYMMDD_x_cmaq_cams_sp12.npy   float16 [25, 12, 117, 222]  speciated aerosol + gas
 │   ├── YYYYMMDD_meta.json
 │   └── cams_lat.npy, cams_lon.npy, cams_grid_meta.json
 └── obs_asia_1h_0p25/YYYY/MM/DD/NIER_27_01/
-    ├── YYYYMMDD_y_obs_cams.npz        # gridded station observations + validity mask
-    ├── YYYYMMDD_y_obs_cams_pmvals.npy
-    ├── YYYYMMDD_y_obs_cams_region.npy # region ID per cell (19 KR provinces + CN)
+    ├── YYYYMMDD_y_obs_cams.npz         keys: obs_values, obs_mask, obs_count,
+    │                                         region_id, source_id, station_count, lat, lon
+    ├── YYYYMMDD_y_obs_cams_pmvals.npy  float32 [25, 2, 117, 222]  PM2.5, PM10 in ug/m3
+    ├── YYYYMMDD_y_obs_cams_pmmask.npy  uint8   [25, 2, 117, 222]  1 where a station reported
+    ├── YYYYMMDD_y_obs_cams_region.npy  int16   [25, 117, 222]     region ID per cell
+    ├── YYYYMMDD_obs_meta.json
+    ├── YYYYMMDD_station_map.csv        station-to-cell assignment for that day
     └── cams_lat.npy, cams_lon.npy, cams_grid_meta.json
 ```
 
-The `T = 25` first axis is a day's 00–23 hourly slots plus a wrap slot. Channel orders are defined in [`plume/gridio.py`](plume/gridio.py) (observations) and [`plume/species.py`](plume/species.py) (CMAQ concentrations).
+The leading `T = 25` axis is a day's 00–23 hourly slots plus one wrap slot. `*_x_cmaq_cams_sp12.npy` is the precomputed 12-channel selection the model reads; the full 24-channel concentration stack (`*_x_cmaq_cams.npz`) is retained for one sample day per year only, and `data/dataset.py` falls back to it when the `sp12` file is absent.
+ Channel orders are defined in [`plume/gridio.py`](plume/gridio.py) (observations) and [`plume/species.py`](plume/species.py) (CMAQ concentrations).
 
 > [!WARNING]
 > **CMAQ at the target valid time is never a model input.** It appears only as a training-time teacher label. Everything in $X_0$ is available at issue time, so the system does not wait on a chemistry–transport forecast cycle. The dataset loader enforces this; see the `--causal-student` flag.
