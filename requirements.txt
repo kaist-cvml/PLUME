@@ -1,0 +1,14 @@
+# Core
+torch>=2.1
+numpy>=1.24
+scikit-learn>=1.3
+
+# Data / IO
+huggingface_hub>=0.23
+tqdm>=4.65
+
+# Metrics / plotting
+matplotlib>=3.7
+
+# Optional: map basemaps in plume/viz.py (falls back to plain axes if absent)
+# cartopy>=0.22

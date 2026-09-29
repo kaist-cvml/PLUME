@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local data + artefacts (fetched from HuggingFace, never committed)
+data/cmaq_asia_1h_0p25/
+data/obs_asia_1h_0p25/
+data/cams-forecast/
+checkpoints/
+runs/
+outputs/
+*.pth
+*.npz
+*.npy
+!assets/*.npy
+
+# Secrets
+.env
+*token*
+.hf_token
