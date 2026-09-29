@@ -289,7 +289,7 @@ For PM<sub>10</sub> the improvement is **universal**: all 24 regions gain, by +3
 ## Installation
 
 ```bash
-git clone https://github.com/2na-97/PLUME.git
+git clone https://github.com/kaist-cvml/PLUME.git
 cd plume
 
 conda create -n plume python=3.10 -y
@@ -588,7 +588,7 @@ To skip training, fetch the released weights with `python scripts/download_data.
              Lee, Jae-Bum and Ban, SooJin and Jeong, Seongeun and
              Kang, Yoon-Hee and Kim, Soontae and Shim, Hyunjung},
   year    = {2025},
-  note    = {Code: https://github.com/2na-97/PLUME}
+  note    = {Code: https://github.com/kaist-cvml/PLUME}
 }
 ```
 

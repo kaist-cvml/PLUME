@@ -24,7 +24,7 @@ The preprocessed archive behind **PLUME** — *Physically conditioned correction
 
 KAIST · National Institute of Environmental Research (NIER) · Ajou University
 
-📦 **Code:** [github.com/2na-97/PLUME](https://github.com/2na-97/PLUME)
+📦 **Code:** [github.com/kaist-cvml/PLUME](https://github.com/kaist-cvml/PLUME)
 🔁 **Predecessor:** [`2na-97/FAKER-Air`](https://huggingface.co/datasets/2na-97/FAKER-Air) — the same region at 27 km
 
 ---
@@ -47,7 +47,7 @@ Years available: **2016 – 2024**. One shard per (tree, year), so you can fetch
 
 ```bash
 pip install huggingface_hub
-git clone https://github.com/2na-97/PLUME.git && cd PLUME
+git clone https://github.com/kaist-cvml/PLUME.git && cd PLUME
 
 # evaluation years only -- enough to reproduce every reported number (~44 GB raw)
 python scripts/download_data.py --years 2023 2024
@@ -202,7 +202,7 @@ Suggested protocol, matching the paper: train on **2016–2022**, select on **20
              Lee, Jae-Bum and Ban, SooJin and Jeong, Seongeun and
              Kang, Yoon-Hee and Kim, Soontae and Shim, Hyunjung},
   year    = {2025},
-  note    = {Code: https://github.com/2na-97/PLUME}
+  note    = {Code: https://github.com/kaist-cvml/PLUME}
 }
 ```
 
