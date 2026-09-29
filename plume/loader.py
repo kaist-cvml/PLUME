@@ -116,7 +116,7 @@ def _build(ck, cfg, ds, device):
                         mdn_decision=cfg.get("mdn_decision", "margin"),
                         thresholds=[PM_THRESHOLDS[v] for v in cfg["target_vars"]])
     if cfg.get("action_feedback"):
-        from models.cnn_direct_lead import ActionFeedbackWrapper
+        from models.model import ActionFeedbackWrapper
         names = ds.channel_names()
         fb = [i for i, n in enumerate(names) if n.startswith("actfb_")]
         tv = list(cfg["target_vars"])
