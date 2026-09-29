@@ -1,14 +1,16 @@
 <div align="center">
 
-# PLUME
+# 🌫️ PLUME
 
-### A physically conditioned decision-state world model for air-quality exceedance forecasting
+## A Physically Conditioned Decision-State World Model<br>for Air-Quality Exceedance Forecasting
 
-**P**hysics-guided **L**ead-conditioned **U**ncertainty-aware **M**ixture **E**stimator
+<b>PLUME</b> &nbsp;·&nbsp; <b>P</b>hysics-guided <b>L</b>ead-conditioned <b>U</b>ncertainty-aware <b>M</b>ixture <b>E</b>stimator
+
+<br>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Dataset on HF](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-kaist--cvml%2FPLUME-yellow)](https://huggingface.co/datasets/kaist-cvml/PLUME)
+[![Dataset on HF](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-2na--97%2FPLUME-yellow)](https://huggingface.co/datasets/2na-97/PLUME)
 
 </div>
 
@@ -266,7 +268,7 @@ For PM<sub>10</sub> the improvement is **universal**: all 24 regions gain, by +3
 ## Installation
 
 ```bash
-git clone https://github.com/kaist-cvml/plume.git
+git clone https://github.com/2na-97/PLUME.git
 cd plume
 
 conda create -n plume python=3.10 -y
@@ -291,7 +293,7 @@ python -c "from models.model import build_model, DUST_COARSE_FRAC_THR; print('ok
 
 The preprocessed archive lives on the HuggingFace Hub:
 
-### 🤗 [**kaist-cvml/PLUME**](https://huggingface.co/datasets/kaist-cvml/PLUME)
+### 🤗 [**2na-97/PLUME**](https://huggingface.co/datasets/2na-97/PLUME)
 
 It supersedes [`2na-97/FAKER-Air`](https://huggingface.co/datasets/2na-97/FAKER-Air) (27 km grid) with a **0.25° East-Asia grid, 117 × 222 cells**, hourly, 2016–2024.
 
@@ -328,7 +330,7 @@ Re-running is safe — a year already extracted is skipped, and the Hub download
 from huggingface_hub import hf_hub_download
 
 shard = hf_hub_download(
-    repo_id="kaist-cvml/PLUME",
+    repo_id="2na-97/PLUME",
     repo_type="dataset",
     filename="obs_asia_1h_0p25/2023.tar.zst",
 )
@@ -341,7 +343,7 @@ Or grab whole subtrees:
 from huggingface_hub import snapshot_download
 
 snapshot_download(
-    repo_id="kaist-cvml/PLUME", repo_type="dataset",
+    repo_id="2na-97/PLUME", repo_type="dataset",
     allow_patterns=["cmaq_asia_1h_0p25/2023.tar.zst", "obs_asia_1h_0p25/2023.tar.zst"],
     local_dir="downloads",
 )
@@ -559,7 +561,7 @@ To skip training, fetch the released weights with `python scripts/download_data.
              for Air-Quality Exceedance Forecasting},
   author  = {KAIST CVML Lab},
   year    = {2025},
-  note    = {Code: https://github.com/kaist-cvml/plume}
+  note    = {Code: https://github.com/2na-97/PLUME}
 }
 ```
 
@@ -573,4 +575,4 @@ Observations are from the Korean national air-quality monitoring network and reg
 
 ## License
 
-[MIT](LICENSE). The dataset is released under the terms stated on its [HuggingFace card](https://huggingface.co/datasets/kaist-cvml/PLUME).
+[MIT](LICENSE). The dataset is released under the terms stated on its [HuggingFace card](https://huggingface.co/datasets/2na-97/PLUME).

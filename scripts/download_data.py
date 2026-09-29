@@ -36,8 +36,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO_ID = "kaist-cvml/PLUME"
-CKPT_REPO_ID = "kaist-cvml/PLUME"
+REPO_ID = "2na-97/PLUME"
+CKPT_REPO_ID = "2na-97/PLUME"
 ALL_YEARS = [str(y) for y in range(2016, 2025)]
 TREES = {
     "cmaq": ("cmaq_asia_1h_0p25", "CMAQ reanalysis (~17 GB/yr)"),
