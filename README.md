@@ -103,13 +103,17 @@ A lead-conditioned dilated residual trunk decodes each lead from observation his
 
 All fields are handled in log space, `z = log(1 + c)` with `c` in µg/m³, so a correction is multiplicative in concentration and the loss stays finite across the four orders of magnitude the domain spans.
 
-$$S_k = (A_k,\; U_k)$$
+```math
+S_k = (A_k,\; U_k)
+```
 
 with $A$ the correction state and $U$ the ordered uncertainty state. Both are small groups of bounded spatial maps, and **neither is a concentration**. The concentration field is a product *read from* the state, not a part of it — which is why it never has to re-enter the model.
 
 The single network $f_\theta$ takes everything available at issue time $X_0$, a lead index $k$, and the two groups of transfer channels:
 
-$$Y = f_\theta(X_0,\, k,\, \tilde A,\, \tilde U)$$
+```math
+Y = f_\theta(X_0,\, k,\, \tilde A,\, \tilde U)
+```
 
 Setting $\tilde A = \tilde U = 0$ recovers plain direct decoding — the baseline every controlled experiment compares against.
 
@@ -117,9 +121,15 @@ Setting $\tilde A = \tilde U = 0$ recovers plain direct decoding — the baselin
 
 A target lead is produced in two passes:
 
-$$D_j = \mathrm{sg}\, f_\theta(X_0,\, j,\, 0,\, 0) \qquad \text{(draft)}$$
-$$(\tilde A_{j\to k},\, \tilde U_{j\to k}) = \mathcal{W}_{j\to k}\big(A[D_j],\, U[D_j]\big) \qquad \text{(transport)}$$
-$$Y_k = f_\theta(X_0,\, k,\, \tilde A_{j\to k},\, \tilde U_{j\to k}) \qquad \text{(refine)}$$
+```math
+D_j = \mathrm{sg}\, f_\theta(X_0,\, j,\, 0,\, 0) \qquad \text{(draft)}
+```
+```math
+(\tilde A_{j\to k},\, \tilde U_{j\to k}) = \mathcal{W}_{j\to k}\big(A[D_j],\, U[D_j]\big) \qquad \text{(transport)}
+```
+```math
+Y_k = f_\theta(X_0,\, k,\, \tilde A_{j\to k},\, \tilde U_{j\to k}) \qquad \text{(refine)}
+```
 
 Three properties each close a route by which a predicted field could return:
 
@@ -135,23 +145,33 @@ The single hop is a design choice, not a truncated recurrence. What depth would 
 
 For each cell and pollutant the head emits a distribution $\boldsymbol\alpha = \mathrm{softmax}(\ell) \in \Delta^{R-1}$ over $R = 6$ **typed correction rungs** and applies their probability-weighted combination:
 
-$$\Delta z^{\mathrm{act}}_p = s_p\, a \sum_{r=1}^{R} \alpha_r\, g_r, \qquad a = \tfrac12 + \sigma(h_a) \in (\tfrac12, \tfrac32)$$
+```math
+\Delta z^{\mathrm{act}}_p = s_p\, a \sum_{r=1}^{R} \alpha_r\, g_r, \qquad a = \tfrac12 + \sigma(h_a) \in (\tfrac12, \tfrac32)
+```
 
-$$(g_1,\dots,g_6) = \big(0,\;\; -\tfrac12\sigma(u_1),\;\; +\tfrac12\gamma\,\sigma(u_2),\;\; \tanh u_3,\;\; -\sigma(u_4),\;\; +\gamma\,\sigma(u_5)\big)$$
+```math
+(g_1,\dots,g_6) = \big(0,\;\; -\tfrac12\sigma(u_1),\;\; +\tfrac12\gamma\,\sigma(u_2),\;\; \tanh u_3,\;\; -\sigma(u_4),\;\; +\gamma\,\sigma(u_5)\big)
+```
 
 for `KEEP`, `SUPP`, `AMPL`, `FINE`, `SUPP⁺⁺`, `AMPL⁺⁺`. Five of the six rungs have a **fixed sign** — what the head selects is a signed choice from a ladder rather than an unconstrained number, and that is what another valid time can read.
 
 Since $\boldsymbol\alpha$ is a convex combination and every rung satisfies $|g_r| < 1$:
 
-$$\big|\Delta z^{\mathrm{act}}_p\big| < \tfrac{3}{2}\,|s_p|$$
+```math
+\big|\Delta z^{\mathrm{act}}_p\big| < \tfrac{3}{2}\,|s_p|
+```
 
 **The composition gate.** The amplifying rungs are gated by the issue-time coarse-particle fraction through a smooth gate:
 
-$$\phi = \frac{[c_{10} - c_{2.5}]_+}{c_{10} + 1}, \qquad \gamma(\phi) = \sigma\!\left(\frac{\phi - \phi_0}{\tau}\right), \quad \phi_0 = 0.35,\; \tau = 0.1$$
+```math
+\phi = \frac{[c_{10} - c_{2.5}]_+}{c_{10} + 1}, \qquad \gamma(\phi) = \sigma\!\left(\frac{\phi - \phi_0}{\tau}\right), \quad \phi_0 = 0.35,\; \tau = 0.1
+```
 
 This yields the precise content of the *physically conditioned* claim — a bound holding at **every cell, every lead, for every input and every parameter value of the head**:
 
-$$0 \;\le\; \Delta z^{\mathrm{ampl}}_p \;\le\; \tfrac{3}{2}\, s_p\, \gamma(\phi)$$
+```math
+0 \;\le\; \Delta z^{\mathrm{ampl}}_p \;\le\; \tfrac{3}{2}\, s_p\, \gamma(\phi)
+```
 
 Because $\gamma$ is strictly increasing, **the set of corrections the model is *able* to apply is a monotone function of a measured physical state.** With the fitted $s_{10} = 1.28$, at $\phi = 0$ no input can raise PM<sub>10</sub> by more than **+5.8 %**, against a ceiling of **+577 %** at $\phi = 0.9$. That is a structural property of the architecture, not an outcome of fitting.
 
@@ -166,13 +186,17 @@ A model emitting one value per cell absorbs neither the imperfectly known initia
 
 We fix the identity in the parameterisation rather than resolving it afterwards:
 
-$$\mu^{\mathrm{lo}} = z^0 + \Delta z^{\mathrm{act}}, \qquad \mu^{\mathrm{up}} = \mu^{\mathrm{lo}} + \delta, \qquad \delta = \mathrm{softplus}(h_\delta) > 0$$
+```math
+\mu^{\mathrm{lo}} = z^0 + \Delta z^{\mathrm{act}}, \qquad \mu^{\mathrm{up}} = \mu^{\mathrm{lo}} + \delta, \qquad \delta = \mathrm{softplus}(h_\delta) > 0
+```
 
 Because $\delta > 0$ by construction, $\mu^{\mathrm{up}} > \mu^{\mathrm{lo}}$ at **every** cell and lead. Ordering is a property of the parameterisation, not an outcome of training — so no label switching arises and $\pi$ means the same thing wherever it is read, which is precisely what lets $\pi$ and $\delta$ be transferred.
 
 Two quantities follow:
 
-$$\mu = \mu^{\mathrm{lo}} + \pi\,\delta \qquad\qquad \sigma^{\mathrm{b}} = \sqrt{\pi(1-\pi)}\;\delta$$
+```math
+\mu = \mu^{\mathrm{lo}} + \pi\,\delta \qquad\qquad \sigma^{\mathrm{b}} = \sqrt{\pi(1-\pi)}\;\delta
+```
 
 The **between-component spread** $\sigma^{\mathrm{b}}$ is the part of the predictive variance arising from the two components being separated rather than from either being wide — the part a single Gaussian cannot represent. It is largest where the evidence is most undecided.
 
@@ -180,14 +204,20 @@ The **between-component spread** $\sigma^{\mathrm{b}}$ is the part of the predic
 
 From the draft decode the model reads **fourteen channels**:
 
-$$A[D_j] = \big[\alpha_{\mathrm{amp}},\; \alpha_{\mathrm{sup}},\; \alpha_{\mathrm{amp}}-\alpha_{\mathrm{sup}},\; 1-\alpha_{\textsc{keep}},\; \{p^{\mathrm{ev}}_p\},\; \{\Delta z^{\mathrm{act}}_p\}\big]$$
-$$U[D_j] = \big[\{\pi_p\},\; \{\tanh\delta_p\},\; \{p^{\mathrm{raw}}_{\mathrm{exc},p}\}\big]$$
+```math
+A[D_j] = \big[\alpha_{\mathrm{amp}},\; \alpha_{\mathrm{sup}},\; \alpha_{\mathrm{amp}}-\alpha_{\mathrm{sup}},\; 1-\alpha_{\textsc{keep}},\; \{p^{\mathrm{ev}}_p\},\; \{\Delta z^{\mathrm{act}}_p\}\big]
+```
+```math
+U[D_j] = \big[\{\pi_p\},\; \{\tanh\delta_p\},\; \{p^{\mathrm{raw}}_{\mathrm{exc},p}\}\big]
+```
 
 All twelve probability and polarity channels lie in $[-1,1]$ by construction and the two increment channels are clipped. ***The absolute predicted concentration field is not among them.***
 
 Each map is advected before it is read, by a one-shot backward-characteristic (semi-Lagrangian) step:
 
-$$\mathcal{W}_{j\to k}[M](\mathbf{x}) = M\big(\mathbf{x} - \mathbf{v}_p(\mathbf{x})\,(k-j)\,\Delta t\big), \qquad \Delta t = 6\,\mathrm{h}$$
+```math
+\mathcal{W}_{j\to k}[M](\mathbf{x}) = M\big(\mathbf{x} - \mathbf{v}_p(\mathbf{x})\,(k-j)\,\Delta t\big), \qquad \Delta t = 6\,\mathrm{h}
+```
 
 This is the first-order discretisation of the pure advection equation $\partial_t M + \mathbf{v}\cdot\nabla M = 0$, exact for spatially uniform $\mathbf{v}$, with no diffusion and no source term — so what the refine pass reads at a cell is the draft's decision for the air *arriving* there. The physics enters the transfer as transport; the content being transported is estimated from data.
 
@@ -199,7 +229,9 @@ This is the first-order discretisation of the pure advection equation $\partial_
 | **Exceedance probability** | closed form (two-Gaussian mixture, below) | Brier, log score, reliability, coverage |
 | **Decision score** | $\hat z^{\mathrm{dec}} = \mu + \kappa_{p,k}\,\sigma^{\mathrm{b}}$ | CSI, ETS, SEDI, POD, SR |
 
-$$p^{\mathrm{raw}}_{\mathrm{exc}} = (1-\pi)\,\overline\Phi\!\left(\frac{\log(1+\tau) - \mu^{\mathrm{lo}}}{\sigma_{\mathrm{lo}}}\right) + \pi\,\overline\Phi\!\left(\frac{\log(1+\tau) - \mu^{\mathrm{up}}}{\sigma_{\mathrm{up}}}\right)$$
+```math
+p^{\mathrm{raw}}_{\mathrm{exc}} = (1-\pi)\,\overline\Phi\!\left(\frac{\log(1+\tau) - \mu^{\mathrm{lo}}}{\sigma_{\mathrm{lo}}}\right) + \pi\,\overline\Phi\!\left(\frac{\log(1+\tau) - \mu^{\mathrm{up}}}{\sigma_{\mathrm{up}}}\right)
+```
 
 The decision score is an **upward risk adjustment**, not an estimate of the conditional mean. It moves the decision only where the two components genuinely separate (since $\sigma^{\mathrm{b}} \to 0$ as $\pi \to 0$ or $1$), and the softplus makes it one-directional so the decision can buy sensitivity but never sell it. Because it raises the field, **the concentration forecast and the decision score are reported separately throughout**.
 
@@ -419,7 +451,9 @@ DATA_ROOT=/mnt/plume-data bash configs/train_plume.sh
 
 ### The objective
 
-$$\mathcal{L} = \underbrace{\mathcal{L}_{\mathrm{field}}}_{\text{concentration}} + \underbrace{\mathcal{L}_{\mathrm{dist}}}_{\text{uncertainty state}} + \underbrace{\mathcal{L}_{\mathrm{event}}}_{\text{decision}} + \underbrace{\mathcal{L}_{\mathrm{struct}}}_{\text{correction state and transfer}}$$
+```math
+\mathcal{L} = \underbrace{\mathcal{L}_{\mathrm{field}}}_{\text{concentration}} + \underbrace{\mathcal{L}_{\mathrm{dist}}}_{\text{uncertainty state}} + \underbrace{\mathcal{L}_{\mathrm{event}}}_{\text{decision}} + \underbrace{\mathcal{L}_{\mathrm{struct}}}_{\text{correction state and transfer}}
+```
 
 | Group | What it does | Key flags |
 |---|---|---|
