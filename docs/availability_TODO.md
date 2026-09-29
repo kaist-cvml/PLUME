@@ -19,9 +19,10 @@ stray placeholder cannot slip into a submission. None of them were guessed.
 - **Grid and coverage** — 2016–2024, hourly, 117 × 222, 19.6–48.0 °N, 104.8–159.6 °E, read from `cams_grid_meta.json` and the dataset loader.
 - **Checkpoints** — the deployed configuration at the four seeds the paper reports, published under `checkpoints/` in the same deposit.
 
-## One wording check
+## Naming
 
-The draft calls the model **PlumeWAM**; the repository, dataset and README call
-it **PLUME**. Pick one and make it consistent across the paper, the code and the
-dataset card before submission — a reviewer following the link should land on
-something with the same name as the paper.
+The model is **PLUME** everywhere: the paper, the code repository, the dataset
+and the README. An earlier draft of the availability statements used
+*PlumeWAM*; that has been changed. If any *PlumeWAM* survives elsewhere in the
+manuscript, change it too — a reviewer following the link should land on
+something carrying the same name as the paper.

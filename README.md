@@ -352,8 +352,8 @@ It supersedes [`2na-97/FAKER-Air`](https://huggingface.co/datasets/2na-97/FAKER-
 
 | Tree | Contents | Size |
 |---|---|---|
-| `cmaq_asia_1h_0p25/` | CMAQ reanalysis: 12-species speciated aerosol + gas/column fields, surface proxy stack | ~17 GB/yr · 152 GB total |
-| `obs_asia_1h_0p25/` | Ground-station observations gridded to the same cells, with validity and region masks | ~5 GB/yr · 43 GB total |
+| `cmaq_asia_1h_0p25/` | CMAQ reanalysis: 12-species speciated aerosol + gas/column fields, surface proxy stack | 9.3 GB/yr download · 17 GB/yr on disk |
+| `obs_asia_1h_0p25/` | Ground-station observations gridded to the same cells, with validity and region masks | 0.4 GB/yr download · 5 GB/yr on disk |
 | `checkpoints/` | Trained PLUME weights, deployed configuration & 4 seeds | 158 MB |
 
 Each year is one `.tar.zst` shard per tree, so you can fetch only what you need.
@@ -361,13 +361,13 @@ Each year is one `.tar.zst` shard per tree, so you can fetch only what you need.
 ### Download
 
 ```bash
-# Evaluation years only -- enough to reproduce every reported number (~44 GB)
+# Evaluation years only -- enough to reproduce every reported number (19 GB download, 44 GB on disk)
 python scripts/download_data.py --years 2023 2024
 
-# The full training record (~196 GB extracted)
+# The full training record (88 GB download, 196 GB on disk)
 python scripts/download_data.py --all
 
-# One tree, one year (~5 GB)
+# One tree, one year (0.4 GB download, 5 GB on disk)
 python scripts/download_data.py --years 2023 --tree obs
 
 # The released checkpoints (158 MB)

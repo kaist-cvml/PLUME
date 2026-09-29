@@ -1,19 +1,20 @@
 #!/usr/bin/env python
 """Fetch the PLUME dataset from the HuggingFace Hub.
 
-The archive is ~196 GB for the full 2016-2024 record, so the default is to pull
+The full 2016-2024 record is ~88 GB to download and ~196 GB once extracted, so
+the default is to pull
 only what you asked for. Everything is addressed by year, and the two trees
 (CMAQ reanalysis, station observations) can be fetched independently.
 
 Examples
 --------
-    # Everything the paper trains and evaluates on (2016-2024, ~196 GB)
+    # Everything the paper trains and evaluates on (2016-2024, 88 GB down / 196 GB on disk)
     python scripts/download_data.py --all
 
     # Just the evaluation years -- enough to reproduce every reported number
     python scripts/download_data.py --years 2023 2024
 
-    # Only the observations for one year (~5 GB)
+    # Only the observations for one year (0.4 GB download, 5 GB on disk)
     python scripts/download_data.py --years 2023 --tree obs
 
     # The trained checkpoints (158 MB) rather than the data
@@ -40,8 +41,8 @@ REPO_ID = "2na-97/PLUME"
 CKPT_REPO_ID = "2na-97/PLUME"
 ALL_YEARS = [str(y) for y in range(2016, 2025)]
 TREES = {
-    "cmaq": ("cmaq_asia_1h_0p25", "CMAQ reanalysis (~17 GB/yr)"),
-    "obs": ("obs_asia_1h_0p25", "station observations (~5 GB/yr)"),
+    "cmaq": ("cmaq_asia_1h_0p25", "CMAQ reanalysis (9.3 GB down, 17 GB on disk, per year)"),
+    "obs": ("obs_asia_1h_0p25", "station observations (0.4 GB down, 5 GB on disk, per year)"),
 }
 
 
@@ -83,7 +84,7 @@ def main() -> None:
     )
     ap.add_argument("--years", nargs="+", default=None,
                     help=f"years to fetch (default 2023 2024); any of {' '.join(ALL_YEARS)}")
-    ap.add_argument("--all", action="store_true", help="fetch every year, 2016-2024 (~196 GB)")
+    ap.add_argument("--all", action="store_true", help="fetch every year, 2016-2024 (88 GB download, 196 GB on disk)")
     ap.add_argument("--tree", choices=["cmaq", "obs", "both"], default="both",
                     help="which tree to fetch (default both)")
     ap.add_argument("--checkpoints", action="store_true",

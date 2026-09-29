@@ -33,13 +33,13 @@ KAIST · National Institute of Environmental Research (NIER) · Ajou University
 
 Two independent trees on one shared grid, plus the trained model weights.
 
-| Path | Contents | Compressed | Raw |
+| Path | Contents | Download | On disk |
 |---|---|---|---|
-| `cmaq_asia_1h_0p25/YYYY.tar.zst` | CMAQ reanalysis — 12-species speciated aerosol and gas fields, surface proxy stack | ~8.7 GB/yr | ~17 GB/yr |
-| `obs_asia_1h_0p25/YYYY.tar.zst` | Ground-station observations gridded to the same cells, with validity and region masks | ~0.4 GB/yr | ~5 GB/yr |
+| `cmaq_asia_1h_0p25/YYYY.tar.zst` | CMAQ reanalysis — 12-species speciated aerosol and gas fields, surface proxy stack | 9.3 GB/yr | 17 GB/yr |
+| `obs_asia_1h_0p25/YYYY.tar.zst` | Ground-station observations gridded to the same cells, with validity and region masks | 0.4 GB/yr | 5 GB/yr |
 | `checkpoints/` | Trained PLUME weights, deployed configuration at the four seeds the paper reports | 158 MB | — |
 
-Years available: **2016 – 2024**. One shard per (tree, year), so you can fetch only what you need.
+Years available: **2016 – 2024** — 88 GB to download, 196 GB once extracted. One shard per (tree, year), so you can fetch only what you need.
 
 ---
 
@@ -49,7 +49,7 @@ Years available: **2016 – 2024**. One shard per (tree, year), so you can fetch
 pip install huggingface_hub
 git clone https://github.com/kaist-cvml/PLUME.git && cd PLUME
 
-# evaluation years only -- enough to reproduce every reported number (~44 GB raw)
+# evaluation years only -- enough to reproduce every reported number (19 GB download, 44 GB on disk)
 python scripts/download_data.py --years 2023 2024
 
 # the full training record
