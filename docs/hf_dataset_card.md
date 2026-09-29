@@ -37,7 +37,7 @@ Two independent trees on one shared grid, plus the trained model weights.
 |---|---|---|---|
 | `cmaq_asia_1h_0p25/YYYY.tar.zst` | CMAQ reanalysis — 12-species speciated aerosol and gas fields, surface proxy stack | ~8.7 GB/yr | ~17 GB/yr |
 | `obs_asia_1h_0p25/YYYY.tar.zst` | Ground-station observations gridded to the same cells, with validity and region masks | ~0.4 GB/yr | ~5 GB/yr |
-| `checkpoints/` | Trained PLUME weights (multiple seeds) | ~130 MB | — |
+| `checkpoints/` | Trained PLUME weights, deployed configuration at the four seeds the paper reports | 158 MB | — |
 
 Years available: **2016 – 2024**. One shard per (tree, year), so you can fetch only what you need.
 

@@ -69,7 +69,14 @@ def main() -> None:
                     help="zstd level; the data is dense float32 so >3 buys almost nothing")
     ap.add_argument("--keep-shards", action="store_true")
     ap.add_argument("--checkpoints-from", default=None,
-                    help="also upload best_composite.pth from each run dir under this path")
+                    help="upload best_composite.pth from the run dirs under this path")
+    ap.add_argument("--checkpoint-glob", default="*_fcV1_denseunc0.1_bs12_s2026070[2-5]",
+                    help="which run dirs to publish; the default is the deployed PLUME "
+                         "configuration at the four seeds the paper reports. A research "
+                         "tree holds many ablation runs, so do not widen this to '*' "
+                         "unless you intend to publish all of them.")
+    ap.add_argument("--checkpoint-name", default="plume_s{seed}",
+                    help="remote directory name; {seed} is the trailing sNNNNNNNN token")
     a = ap.parse_args()
 
     token = os.environ.get("HF_TOKEN")
@@ -92,12 +99,20 @@ def main() -> None:
     trees = ["cmaq", "obs"] if a.tree == "both" else [a.tree]
 
     if a.checkpoints_from:
-        for run in sorted(Path(a.checkpoints_from).glob("*/best_composite.pth")):
-            remote = f"checkpoints/{run.parent.name}/best_composite.pth"
+        runs = sorted(Path(a.checkpoints_from).glob(f"{a.checkpoint_glob}/best_composite.pth"))
+        if not runs:
+            sys.exit(f"no run matched {a.checkpoint_glob}/best_composite.pth "
+                     f"under {a.checkpoints_from}")
+        total = sum(r.stat().st_size for r in runs)
+        print(f"publishing {len(runs)} checkpoint(s), {human(total)} "
+              f"(pattern {a.checkpoint_glob!r})")
+        for run in runs:
+            seed = run.parent.name.rsplit("_s", 1)[-1]
+            remote = f"checkpoints/{a.checkpoint_name.format(seed=seed)}/best_composite.pth"
             if remote in existing:
                 print(f"[skip] {remote}")
                 continue
-            print(f"[put]  {remote} ({human(run.stat().st_size)})")
+            print(f"[put]  {remote} ({human(run.stat().st_size)})  <- {run.parent.name}")
             api.upload_file(path_or_fileobj=str(run), path_in_repo=remote,
                             repo_id=a.repo_id, repo_type="dataset")
         return

@@ -354,7 +354,7 @@ It supersedes [`2na-97/FAKER-Air`](https://huggingface.co/datasets/2na-97/FAKER-
 |---|---|---|
 | `cmaq_asia_1h_0p25/` | CMAQ reanalysis: 12-species speciated aerosol + gas/column fields, surface proxy stack | ~17 GB/yr · 152 GB total |
 | `obs_asia_1h_0p25/` | Ground-station observations gridded to the same cells, with validity and region masks | ~5 GB/yr · 43 GB total |
-| `checkpoints/` | Trained PLUME weights (4 seeds) | ~130 MB |
+| `checkpoints/` | Trained PLUME weights, deployed configuration & 4 seeds | 158 MB |
 
 Each year is one `.tar.zst` shard per tree, so you can fetch only what you need.
 
@@ -370,7 +370,7 @@ python scripts/download_data.py --all
 # One tree, one year (~5 GB)
 python scripts/download_data.py --years 2023 --tree obs
 
-# The released checkpoints (~130 MB)
+# The released checkpoints (158 MB)
 python scripts/download_data.py --checkpoints
 ```
 

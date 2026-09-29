@@ -1,0 +1,61 @@
+% =====================================================================
+% Data availability / Code availability
+%
+% Links filled in against the published artefacts:
+%   dataset : https://huggingface.co/datasets/2na-97/PLUME
+%   code    : https://github.com/kaist-cvml/PLUME
+%   licence : MIT
+%
+% Four placeholders REMAIN and cannot be filled from the repository -- see
+% docs/availability_TODO.md. They are marked [[ ]] so they cannot be missed:
+%   [[HF_DOI]]           -- mint from the dataset's Settings page on Hugging Face
+%   [[ZENODO_CODE_DOI]]  -- create by enabling the Zenodo-GitHub hook and tagging a release
+%   [[CN_PROVIDER]]      -- the Chinese surface-observation provider
+%   [[CN_URL]]           -- and its URL
+% =====================================================================
+
+\section*{Data availability}
+
+This study uses the East Asian particulate-matter forecasting dataset introduced
+by Kang et al.~\cite{kang2026}, reprocessed onto the common $0.25^{\circ}$ grid
+described in Methods. The reprocessed dataset is available from Hugging Face at
+\url{https://huggingface.co/datasets/2na-97/PLUME}
+(\url{https://doi.org/[[HF_DOI]]}) under the MIT licence. It contains the fused
+issue-time concentration anchors and source masks, station histories and
+validity masks, CMAQ aerosol speciation and gas/column fields, motion features,
+static geographical fields, and the station-matched verification sample for 2023
+and 2024 from which all scores in Tables~1--3 and A1--B3 and the source data for
+Figs.~1--5 were computed. The deposit covers 2016--2024 at hourly resolution on
+a $117 \times 222$ grid spanning $19.6$--$48.0^{\circ}$N and
+$104.8$--$159.6^{\circ}$E, and is organised as one compressed archive per year
+for each of the reanalysis and observation trees so that individual years may be
+retrieved independently.
+
+Referenced datasets are available from their original providers. Korean surface
+observations were obtained from AirKorea, operated by the Korea Environment
+Corporation (\url{https://www.airkorea.or.kr}). Chinese surface observations
+were obtained from [[CN_PROVIDER]] (\url{[[CN_URL]]}). The CMAQ analysis and
+target-time CMAQ fields were provided by the Air Quality Forecasting Center of
+the National Institute of Environmental Research (NIER), Republic of Korea, and
+the derived fields redistributed in the Hugging Face deposit are released with
+the permission of NIER. CAMS forecasts were obtained from the ECMWF Atmosphere
+Data Store (\url{https://ads.atmosphere.copernicus.eu}). Aurora forecasts were
+generated with the released model of Bodnar et al.~\cite{bodnar2025}.
+
+\section*{Code availability}
+
+The training, inference and evaluation code for PlumeWAM is available at
+\url{https://github.com/kaist-cvml/PLUME} and archived at Zenodo
+(\url{https://doi.org/[[ZENODO_CODE_DOI]]}) under the MIT licence. The release
+includes the model implementation, the decision-state encoding and one-hop
+refinement, the training recipe of Table~G8, the categorical offset-selection
+procedure, the inference-time state interventions of Appendix~B, and the
+verification and figure-generation scripts. It carries no dependency on the
+foundation-model package from which the preprocessing conventions were
+originally derived.
+
+The trained model weights and the deployed checkpoint configuration used for all
+reported results are archived in the same Hugging Face deposit as the dataset,
+under \texttt{checkpoints/}, and may be retrieved with the download utility
+included in the code release. Code for the external baselines is available from
+the original authors as cited above and is not redistributed here.

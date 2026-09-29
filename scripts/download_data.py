@@ -16,7 +16,7 @@ Examples
     # Only the observations for one year (~5 GB)
     python scripts/download_data.py --years 2023 --tree obs
 
-    # The trained checkpoints (~130 MB) rather than the data
+    # The trained checkpoints (158 MB) rather than the data
     python scripts/download_data.py --checkpoints
 
 Each year arrives as one ``.tar.zst`` shard per tree and is extracted in place
