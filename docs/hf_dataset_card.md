@@ -20,7 +20,9 @@ size_categories:
 
 **0.25° · hourly · 2016–2024 · 117 × 222 grid**
 
-The preprocessed archive behind **PLUME**, *A Physically Conditioned Decision-State World Model for Air-Quality Exceedance Forecasting*.
+The preprocessed archive behind **PLUME** — *Physically conditioned correction and ordered uncertainty for multiday particulate forecasting over East Asia*.
+
+KAIST · National Institute of Environmental Research (NIER) · Ajou University
 
 📦 **Code:** [github.com/2na-97/PLUME](https://github.com/2na-97/PLUME)
 🔁 **Predecessor:** [`2na-97/FAKER-Air`](https://huggingface.co/datasets/2na-97/FAKER-Air) — the same region at 27 km
@@ -191,9 +193,11 @@ Suggested protocol, matching the paper: train on **2016–2022**, select on **20
 
 ```bibtex
 @article{plume2025,
-  title   = {PLUME: A Physically Conditioned Decision-State World Model
-             for Air-Quality Exceedance Forecasting},
-  author  = {KAIST CVML Lab},
+  title   = {Physically conditioned correction and ordered uncertainty
+             for multiday particulate forecasting over East Asia},
+  author  = {Kang, Inha and Ryu, Wonjeong and Hong, Sung-Chul and
+             Lee, Jae-Bum and Ban, SooJin and Jeong, Seongeun and
+             Kang, Yoon-Hee and Kim, Soontae and Shim, Hyunjung},
   year    = {2025},
   note    = {Code: https://github.com/2na-97/PLUME}
 }

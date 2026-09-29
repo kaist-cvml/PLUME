@@ -2,9 +2,30 @@
 
 # 🌫️ PLUME
 
-## A Physically Conditioned Decision-State World Model<br>for Air-Quality Exceedance Forecasting
+## Physically conditioned correction and ordered uncertainty<br>for multiday particulate forecasting over East Asia
 
 <b>PLUME</b> &nbsp;·&nbsp; <b>P</b>hysics-guided <b>L</b>ead-conditioned <b>U</b>ncertainty-aware <b>M</b>ixture <b>E</b>stimator
+
+<br>
+
+[Inha Kang](mailto:rkswlsj13@kaist.ac.kr)<sup>1,†</sup> &nbsp;·&nbsp;
+[Wonjeong Ryu](mailto:petac@kaist.ac.kr)<sup>1,†</sup> &nbsp;·&nbsp;
+Sung-Chul Hong<sup>2</sup> &nbsp;·&nbsp;
+Jae-Bum Lee<sup>2</sup> &nbsp;·&nbsp;
+SooJin Ban<sup>2</sup> &nbsp;·&nbsp;
+Seongeun Jeong<sup>3</sup> &nbsp;·&nbsp;
+Yoon-Hee Kang<sup>4</sup> &nbsp;·&nbsp;
+Soontae Kim<sup>3</sup> &nbsp;·&nbsp;
+[Hyunjung Shim](mailto:kateshim@kaist.ac.kr)<sup>1,\*</sup>
+
+<sub>
+<sup>1</sup> Kim Jaechul Graduate School of AI, Korea Advanced Institute of Science and Technology, Seoul 02455, Republic of Korea<br>
+<sup>2</sup> Air Quality Forecasting Center, National Institute of Environmental Research (NIER), Incheon 22689, Republic of Korea<br>
+<sup>3</sup> Department of Environmental and Safety Engineering, Ajou University, Suwon 16499, Republic of Korea<br>
+<sup>4</sup> Department of Environmental Institute, Ajou University, Suwon 16499, Republic of Korea<br>
+<br>
+<sup>†</sup> Equal contribution &nbsp;·&nbsp; <sup>*</sup> Corresponding author
+</sub>
 
 <br>
 
@@ -557,9 +578,11 @@ To skip training, fetch the released weights with `python scripts/download_data.
 
 ```bibtex
 @article{plume2025,
-  title   = {PLUME: A Physically Conditioned Decision-State World Model
-             for Air-Quality Exceedance Forecasting},
-  author  = {KAIST CVML Lab},
+  title   = {Physically conditioned correction and ordered uncertainty
+             for multiday particulate forecasting over East Asia},
+  author  = {Kang, Inha and Ryu, Wonjeong and Hong, Sung-Chul and
+             Lee, Jae-Bum and Ban, SooJin and Jeong, Seongeun and
+             Kang, Yoon-Hee and Kim, Soontae and Shim, Hyunjung},
   year    = {2025},
   note    = {Code: https://github.com/2na-97/PLUME}
 }

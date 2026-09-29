@@ -32,9 +32,16 @@ def load_checkpoint(path: str | Path) -> Dict:
     return torch.load(str(path), map_location="cpu", weights_only=False)
 
 
-def _make_ds(ck, cfg, val_start, val_end):
+def _make_ds(ck, cfg, val_start, val_end,
+             obs_root: str = "data/obs_asia_1h_0p25",
+             cmaq_root: str = "data/cmaq_asia_1h_0p25"):
+    """Rebuild the evaluation dataset a checkpoint was trained against.
+
+    ``obs_root`` / ``cmaq_root`` default to the layout ``download_data.py``
+    produces; pass them explicitly if the archive lives elsewhere.
+    """
     return DirectLeadDataset(
-        obs_root="data/obs_asia_1h_0p25", cmaq_root="data/cmaq_asia_1h_0p25",
+        obs_root=obs_root, cmaq_root=cmaq_root,
         start=val_start, end=val_end, norm_stats=ck["norm_stats"],
         step_hours=6, max_lead_steps=cfg["max_lead_steps"],
         target_vars=tuple(cfg["target_vars"]),
