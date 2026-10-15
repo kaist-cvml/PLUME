@@ -30,8 +30,8 @@ ${LAUNCH:-python} train.py \
   --obs-root  "${DATA_ROOT}/obs_asia_1h_0p25" \
   --causal-student --lambda-teacher 0.3 \
   --pollutants pm2p5,pm10 \
-  --train-start 2016010100 --train-end 2022123123 \
-  --val-start   2023010100 --val-end   2023123123 \
+  --train-start 2016010100 --train-end 2021123123 \
+  --val-start   2022010100 --val-end   2022123123 \
   --step-hours 6 --max-lead-steps 20 \
   --epochs ${EPOCHS:-8} --batch-size ${BATCH_SIZE:-12} \
   --num-workers ${NUM_WORKERS:-8} --max-train-samples ${MAX_TRAIN_SAMPLES:-100000} \

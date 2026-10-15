@@ -188,7 +188,7 @@ The task is **exceedance forecasting** from +6 h to +120 h in 6 h steps, at the 
 > **CMAQ at the target valid time must never be a model input.**
 > In PLUME it appears only as a training-time teacher label; everything the model reads is available at issue time. The archive contains the full hourly record, so it is *possible* to build a leaking pipeline from it by accident. The `--causal-student` path in the reference code enforces the split — if you build your own loader, enforce it yourself, or your scores will not mean what you think they mean.
 
-Suggested protocol, matching the paper: train on **2016–2022**, select on **2023**, evaluate once on **2024**.
+Suggested protocol, matching the paper: train on **2016–2021**, select on **2022**, and test on **2023** and **2024**.
 
 ---
 

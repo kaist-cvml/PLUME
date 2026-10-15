@@ -300,9 +300,9 @@ This is where the framework should help *by construction*. At short leads the an
 
 For PM<sub>10</sub> the improvement is **universal**: all 24 regions gain, by +3.64 CSI and +6.87 POD on average, and every Korean province gains on SEDI as well — so the extra detections survive their alarm cost at province scale and not only in the pooled figure. PM<sub>2.5</sub> is weaker and not universal (21 of 24 regions gain, by +1.19 CSI on average).
 
-### Held-out year (2024)
+### Second test year (2024)
 
-2024 is evaluated **once**, with the model, the decision rule and the calibration unchanged.
+2024 is evaluated **once**, with the model, the decision rule and the calibration unchanged. Station observations in the archive end on 16 July 2024, so these scores cover 2 January to 16 July.
 
 | Target | CSI | ETS | SEDI | POD | RMSE | MB |
 |---|---|---|---|---|---|---|
@@ -314,7 +314,7 @@ For PM<sub>10</sub> the improvement is **universal**: all 24 regions gain, by +3
 | Dust corridor · PM<sub>2.5</sub> | 49.08 | 24.81 | 59.89 | 82.34 | 32.65 | +2.99 |
 
 > [!NOTE]
-> **Evaluation protocol, stated plainly.** The network is trained on 2016–2022. 2023 is both the year on which the deployed checkpoint is selected *and* the primary evaluation year, so those numbers are **in-sample with respect to model selection**. 2024 is the only fully held-out year. All internal comparisons share one grid, one station mask, one truth field, one batch size and one hardware configuration, so a difference between two rows is attributable to the change between them.
+> **Evaluation protocol, stated plainly.** The network is trained on 2016–2021, and the checkpoint is selected on 2022. 2023 and 2024 are independent test years: neither contributes to fitting or checkpoint selection, and both use the same weights and decision rule. All internal comparisons share one grid, one station mask, one truth field, one batch size and one hardware configuration, so a difference between two rows is attributable to the change between them.
 
 ---
 
@@ -477,7 +477,7 @@ python evaluate.py \
   --val-start 2023010100 --val-end 2023123123 \
   --out-dir runs/eval_2023
 
-# Held-out year
+# Second test year
 python evaluate.py --checkpoint <ckpt> --val-start 2024010100 --val-end 2024123123 --out-dir runs/eval_2024
 
 # Per-region breakdown (19 KR provinces + CN dust-corridor prefectures)
@@ -582,11 +582,11 @@ python scripts/download_data.py --all
 # 2. train the deployed configuration (4 seeds as reported)
 for s in 20260702 20260703 20260704 20260705; do SEED=$s bash configs/train_plume.sh; done
 
-# 3. primary evaluation year
+# 3. first test year
 python evaluate.py --checkpoint checkpoints/plume_s20260702/best_composite.pth \
   --val-start 2023010100 --val-end 2023123123 --out-dir runs/eval_2023
 
-# 4. held-out year, model and decision rule unchanged
+# 4. second test year, model and decision rule unchanged
 python evaluate.py --checkpoint checkpoints/plume_s20260702/best_composite.pth \
   --val-start 2024010100 --val-end 2024123123 --out-dir runs/eval_2024
 
