@@ -376,6 +376,8 @@ python scripts/download_data.py --checkpoints
 
 Re-running is safe — a year already extracted is skipped, and the Hub download resumes.
 
+After extraction each shard is deleted from the Hugging Face cache (pass `--keep-archives` to keep it). Before 23 Nov 2026 the script removed only the cache's link and left the archive itself behind (up to 88 GB for `--all`). If you ran it earlier, free that space with `hf cache rm dataset/2na-97/PLUME`, or `huggingface-cli delete-cache` on older `huggingface_hub`.
+
 <details>
 <summary><b>Manual download with <code>huggingface_hub</code></b></summary>
 
