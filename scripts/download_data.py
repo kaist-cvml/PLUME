@@ -32,6 +32,7 @@ unless ``--force`` is given, and the Hub download itself resumes.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -135,10 +136,17 @@ def main() -> None:
             print(f"[unpack] -> {dest_root / subdir}")
             extract(shard, dest_root / subdir)
             if not a.keep_archives:
-                try:
-                    shard.unlink()
-                except OSError:
-                    pass
+                # hf_hub_download returns a path in the cache's snapshots/ folder that is
+                # usually a symlink (one or more hops) to the real file under blobs/;
+                # unlinking only the first link would leave the archive on disk.
+                chain = [shard]
+                while chain[-1].is_symlink():
+                    chain.append(chain[-1].parent / os.readlink(chain[-1]))
+                for path in chain:
+                    try:
+                        path.unlink()
+                    except OSError:
+                        pass
 
     print("\nDone. Point training at it with:")
     print(f"  DATA_ROOT={dest_root} bash configs/train_plume.sh")
