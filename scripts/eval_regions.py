@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """One-shot full-year evaluation of a checkpoint with the DSC-inclusive evaluator.
 
-Usage: python tools/eval/eval_ckpt_regions.py --ckpt <path.pth> --out <json>
+Usage: python scripts/eval_regions.py --ckpt <path.pth> --out <json>
 Writes {"eastasia"|"korea"|"dsc"}{pm2p5,pm10}{15 metrics} + persistence baseline.
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 from plume.loader import build_dataset as _make_ds, build_model_from_ckpt as _build  # noqa: E402
 from evaluate import evaluate, load_region_vocab  # noqa: E402
